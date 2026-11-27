@@ -1,0 +1,36 @@
+{
+  "name": "metropoly-mobile",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Metropoly 3D (wriest.com) for Android and iOS, built with Capacitor.",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "postinstall": "node scripts/restore-binaries.mjs",
+    "web": "node scripts/build-web.mjs",
+    "shell": "esbuild shell/app-shell.ts --bundle --minify --format=iife --target=es2020 --outfile=www/app-shell.js",
+    "build": "npm run web && npm run shell && cap sync",
+    "assets": "node scripts/make-resources.mjs && capacitor-assets generate --iconBackgroundColor '#0f1726' --iconBackgroundColorDark '#0f1726' --splashBackgroundColor '#0f1726' --splashBackgroundColorDark '#0f1726' && node scripts/after-assets.mjs",
+    "pack-binaries": "node scripts/pack-binaries.mjs",
+    "android:debug": "npm run build && cd android && ./gradlew assembleDebug",
+    "android:release": "npm run build && cd android && ./gradlew bundleRelease",
+    "android:open": "cap open android",
+    "ios:open": "cap open ios",
+    "typecheck": "tsc --noEmit -p shell"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.6.3",
+    "@capacitor/app": "^8.1.2",
+    "@capacitor/core": "^8.6.3",
+    "@capacitor/ios": "^8.6.3",
+    "@capacitor/splash-screen": "^8.0.2",
+    "@capacitor/status-bar": "^8.0.4"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^8.6.3",
+    "esbuild": "^0.25.0",
+    "sharp": "^0.34.0",
+    "typescript": "~5.9.3"
+  }
+}
