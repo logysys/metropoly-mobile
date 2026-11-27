@@ -126,7 +126,7 @@ Debug builds allow Chrome remote debugging (`chrome://inspect`); release builds 
 
 | Job | Output artifact |
 | --- | --- |
-| android | `metropoly-debug-apk` (installable debug APK); `metropoly-release-aab` when signing secrets exist |
+| android (uses the SDK preinstalled on GitHub runners) | `metropoly-debug-apk` (installable debug APK); `metropoly-release-aab` when signing secrets exist |
 | ios (macOS runner) | unsigned device build (compile check) + `metropoly-ios-simulator-app` |
 
 Repository secrets:
