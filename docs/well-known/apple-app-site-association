@@ -1,0 +1,15 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["REPLACE_TEAM_ID.com.wriest.metropoly"],
+        "components": [
+          { "?": { "room": "?*" }, "comment": "invite links: https://wriest.com/?room=ABCD" },
+          { "?": { "watch": "?*" }, "comment": "spectate links" },
+          { "/": "/how-to-play/*" },
+          { "/": "/leaderboard/*" }
+        ]
+      }
+    ]
+  }
+}
