@@ -1,2 +1,193 @@
-# metropoly-mobile
-Metropoly 3D (wriest.com) Android &amp; iOS app — Capacitor
+# Metropoly 3D — Android & iOS app
+
+Native app wrapper for **[wriest.com](https://wriest.com)** (Metropoly 3D), built with
+[Capacitor 8](https://capacitorjs.com). One codebase: the game itself lives in
+[logysys/monopoly-3d](https://github.com/logysys/monopoly-3d); this repo packages its web build
+as real Android and iOS apps.
+
+| | |
+| --- | --- |
+| App name | Metropoly 3D |
+| Bundle / application id | `com.wriest.metropoly` |
+| Min OS | Android 7.0 (API 24), iOS 15 |
+| Target | Android API 36, latest Xcode / iOS SDK |
+| API | `https://wriest.com/api` |
+
+## How it works (architecture)
+
+**The game is bundled inside the app**, not loaded from the website.
+
+```
+logysys/monopoly-3d  ──(scripts/build-web.mjs: vite build with VITE_API_ORIGIN=https://wriest.com)──▶  www/
+www/ + shell/app-shell.ts (native glue)  ──(cap sync)──▶  android/  ios/
+```
+
+* The app opens instantly and works **offline** for local and vs-bot games; online rooms use
+  PeerJS (WebRTC) exactly like the website; only accounts / stats / saved games call
+  `https://wriest.com/api`.
+* App stores treat this as a real app, not a "website in a frame" (Apple guideline 4.2 rejects
+  thin web wrappers; a remote-URL wrapper would also break offline and mean every web deploy
+  silently changes the shipped app).
+* **Auth:** the app runs on `capacitor://localhost` (iOS) / `https://localhost` (Android), where
+  wriest.com's `__Host-` cookies are blocked third-party cookies. So the API has a small
+  **bearer-token mode** for these two origins only (CORS without credentials, token returned
+  only to app origins, CSRF header still required). See `MOBILE_APP.md` in monopoly-3d
+  (branch `feature/mobile-app-support`). It is live on wriest.com.
+* `shell/app-shell.ts` (bundled to `www/app-shell.js` and injected into every page) adds:
+  status bar styling, splash screen hide after the game boots, **Android back button**
+  (closes the open dialog/sheet → leaves account screens → leaves static pages → minimises the
+  app on the home screen, never kills a live table), and **deep links**.
+* Invite / spectate links shared from the app point at `https://wriest.com/?room=CODE`, so
+  friends without the app can join in a browser.
+
+### Deep links
+
+| Link | Opens |
+| --- | --- |
+| `metropoly://room/ABCD` | join room ABCD (works now, both platforms) |
+| `https://wriest.com/?room=ABCD` | same, once the site files below are published |
+
+`https://` links need two files on wriest.com (templates in `docs/well-known/`, nginx snippet in
+`docs/nginx-well-known.conf`):
+
+* Android: `/.well-known/assetlinks.json` with the **Play App Signing** SHA-256 fingerprint.
+* iOS: `/.well-known/apple-app-site-association` with your **Apple Team ID**; the
+  Associated Domains entitlement is already in `ios/App/App/App.entitlements`.
+
+### Orientation, safe areas
+
+Portrait and landscape are both allowed (all four on iPad). The game already pads for
+`env(safe-area-inset-*)`; on Android the status / navigation bars use the board's navy colour.
+
+## Repository layout
+
+```
+capacitor.config.json      app id, name, splash / status bar config
+game.ref                   monopoly-3d branch/tag/commit the app bundles
+scripts/build-web.mjs      clone + build the game into www/
+shell/app-shell.ts         native glue (back button, deep links, splash, status bar)
+resources/logo-mark.svg    icon artwork (same drawing as the site favicon)
+scripts/make-resources.mjs renders assets/*.png from the SVG for @capacitor/assets
+scripts/native-binaries.b64.json  icons, splash images, gradle-wrapper.jar (see below)
+android/  ios/             native projects (committed; open in Android Studio / Xcode)
+.github/workflows/build.yml  CI: debug APK, optional signed AAB, unsigned iOS build
+docs/well-known/           assetlinks.json / apple-app-site-association templates
+```
+
+### Why the binaries are in a JSON file
+
+This repo is maintained through a GitHub integration that can only write text files, so every
+binary (launcher icons, splash PNGs, `gradle-wrapper.jar`) is stored base64-encoded in
+`scripts/native-binaries.b64.json` with SHA-256 checksums. **`npm install` restores them
+automatically** (`postinstall`). If you work with normal `git`, you may also commit the restored
+files directly; the restore step then simply skips them.
+
+After changing the icon (`resources/logo-mark.svg`): `npm run assets && npm run pack-binaries`.
+
+## Setup
+
+Requirements: Node 22+, and
+
+* Android: JDK 21 + Android SDK (Android Studio, or command-line tools with
+  `platforms;android-36` and `build-tools;36.0.0`).
+* iOS: a Mac with Xcode 16+ (Capacitor 8 uses Swift Package Manager, no CocoaPods).
+
+```bash
+git clone https://github.com/logysys/metropoly-mobile.git
+cd metropoly-mobile
+npm install                       # also restores icons/splash/gradle wrapper
+
+# Build the game into www/ and copy it into both native projects.
+# monopoly-3d is private: either point at a local checkout ...
+GAME_DIR=../monopoly-3d npm run build
+# ... or let the script clone it with a read token:
+GAME_REPO_TOKEN=github_pat_xxx npm run build
+```
+
+Choose what game version ships by editing `game.ref` (branch, tag or commit), or pass
+`GAME_REF=...`. `API_ORIGIN` defaults to `https://wriest.com`.
+
+## Run
+
+```bash
+npx cap run android      # emulator or USB device (USB debugging on)
+npm run android:open     # Android Studio
+npm run ios:open         # Xcode → pick a simulator or your iPhone → ▶
+```
+
+Debug APK only: `GAME_DIR=../monopoly-3d npm run android:debug` →
+`android/app/build/outputs/apk/debug/app-debug.apk`.
+
+Debug builds allow Chrome remote debugging (`chrome://inspect`); release builds do not.
+
+## CI (GitHub Actions)
+
+`.github/workflows/build.yml` runs on every push / PR to `main` and on demand:
+
+| Job | Output artifact |
+| --- | --- |
+| android | `metropoly-debug-apk` (installable debug APK); `metropoly-release-aab` when signing secrets exist |
+| ios (macOS runner) | unsigned device build (compile check) + `metropoly-ios-simulator-app` |
+
+Repository secrets:
+
+| Secret | Needed for |
+| --- | --- |
+| `GAME_REPO_TOKEN` | **required** — fine-grained token with *Contents: read* on `logysys/monopoly-3d` |
+| `ANDROID_KEYSTORE_BASE64` | release AAB — `base64 -w0 upload.jks` |
+| `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD` | release AAB |
+
+iOS signing in CI is not set up (it needs your Apple certificates); release iOS builds from Xcode
+as below, or add fastlane match later.
+
+## Release
+
+Bump the version first: Android uses `VERSION_CODE` / `VERSION_NAME` env vars (CI sets the
+code to the run number); iOS uses *Version* / *Build* in Xcode (target App → General).
+
+### Google Play
+
+1. Create a **Google Play Console** developer account (one-time US$25).
+2. Create an upload key once and keep it safe (losing it means contacting Google support):
+   ```bash
+   keytool -genkeypair -v -keystore upload.jks -alias upload -keyalg RSA -keysize 2048 -validity 10000
+   ```
+3. Either add the four `ANDROID_*` secrets to GitHub (CI then uploads a signed `.aab`), or create
+   `android/keystore.properties` locally (never committed):
+   ```properties
+   storeFile=/absolute/path/upload.jks
+   storePassword=...
+   keyAlias=upload
+   keyPassword=...
+   ```
+   and run `GAME_DIR=../monopoly-3d npm run android:release` →
+   `android/app/build/outputs/bundle/release/app-release.aab`.
+4. Play Console → Create app → fill the store listing, content rating, **Data safety**
+   (account email + username, gameplay stats; data deletion available in-app and on the site),
+   privacy policy URL `https://wriest.com/privacy/`.
+5. Upload the `.aab` to *Internal testing* first, then Production. New personal developer
+   accounts must run a closed test (12+ testers for 14 days) before production access.
+6. Copy the **App signing key SHA-256** (Test and release → App integrity) into
+   `docs/well-known/assetlinks.json` and publish it on wriest.com for `https://` deep links.
+
+### Apple App Store
+
+1. Join the **Apple Developer Program** (US$99/year) and note your **Team ID**.
+2. In Xcode: open `ios/App/App.xcodeproj` → target *App* → *Signing & Capabilities* → pick your
+   team (automatic signing). Bundle id `com.wriest.metropoly`; keep the *Associated Domains*
+   capability (or remove it if you do not want `https://` deep links).
+3. App Store Connect → My Apps → **+** → new app with that bundle id. Fill privacy details
+   (declare email and username as data linked to the user), age rating, privacy
+   URL `https://wriest.com/privacy/`, support URL `https://wriest.com/contact/`.
+4. Xcode → *Any iOS Device* → **Product → Archive** → *Distribute App* → App Store Connect.
+5. Test with TestFlight, then submit for review. Review notes: provide a demo login, mention
+   online play uses WebRTC peer-to-peer and that accounts can be deleted in-app
+   (Dashboard → Delete account), which Apple requires.
+6. Put your Team ID into `docs/well-known/apple-app-site-association` and publish it on
+   wriest.com.
+
+## Updating the game in the app
+
+Website deploys do **not** change the installed apps. To ship a new game version: update
+`game.ref` (or merge into the branch it names), run CI / `npm run build`, bump the version and
+upload new builds to both stores.
