@@ -145,6 +145,26 @@ as below, or add fastlane match later.
 Bump the version first: Android uses `VERSION_CODE` / `VERSION_NAME` env vars (CI sets the
 code to the run number); iOS uses *Version* / *Build* in Xcode (target App → General).
 
+### Direct download from wriest.com (live now)
+
+The signed release APK is offered at <https://wriest.com/download/>.
+
+1. Build with the release key (kept outside git; ask the owner, paths below), with a higher
+   `VERSION_CODE` every time:
+   ```bash
+   GAME_DIR=../monopoly-3d npm run build
+   cd android && ANDROID_KEYSTORE_PATH=... ANDROID_KEYSTORE_PASSWORD=... ANDROID_KEY_ALIAS=metropoly \
+     ANDROID_KEY_PASSWORD=... VERSION_CODE=2 VERSION_NAME=1.0.1 ./gradlew assembleRelease
+   ```
+2. Publish: `monopoly-3d/server/deploy/publish-apk.sh android/app/build/outputs/apk/release/app-release.apk 1.0.1 2`
+   (uploads `/download/metropoly-3d-1.0.1.apk`, repoints `/download/metropoly-3d.apk`, writes `/download/latest.json`).
+3. Update version, size, date and SHA-256 in monopoly-3d `public/download/index.html` and deploy the site.
+
+**Always sign with the same key** (`metropoly-release.jks`, alias `metropoly`, certificate SHA-256
+`FF:5C:E1:B0:…:3E:18:40`), or Android refuses the update over an installed copy. The same key can
+be used as the Google Play upload key. The key and its passwords are stored on the build box in
+`/workspace/mobile-notes/signing/` and backed up root-only on the server in `/root/metropoly-signing/`.
+
 ### Google Play
 
 1. Create a **Google Play Console** developer account (one-time US$25).

@@ -47,6 +47,8 @@ const walk = (dir) => {
       let html = readFileSync(p, 'utf8');
       const before = html;
       html = html.replace(/fetch\((['"])\/api\//g, `fetch($1${API_ORIGIN}/api/`);
+      // Drop "Android app" / "Get the app" links: the user is already in the app.
+      html = html.replace(/\s*<a [^>]*href="\/download\/"[^>]*>[^<]*<\/a>/g, '');
       if (!html.includes('/app-shell.js')) html = html.replace('</head>', '  <script src="/app-shell.js" defer></script>\n</head>');
       if (html !== before) {
         writeFileSync(p, html);
@@ -56,8 +58,8 @@ const walk = (dir) => {
   }
 };
 walk(www);
-// Not needed inside the app.
-for (const f of ['robots.txt', 'sitemap.xml', 'llms.txt', 'llms-full.txt']) rmSync(join(www, f), { force: true });
+// Not needed inside the app (the /download/ page offers this very app).
+for (const f of ['robots.txt', 'sitemap.xml', 'llms.txt', 'llms-full.txt', 'download']) rmSync(join(www, f), { recursive: true, force: true });
 // The game's index.html carries a crawlable landing section (#seo-home) for search engines;
 // the app never needs it, so hide it from the first paint.
 const indexPath = join(www, 'index.html');
