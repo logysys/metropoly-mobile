@@ -17,7 +17,7 @@ document.documentElement.classList.add('native-app', `platform-${platform}`);
 async function setupChrome() {
   if (!Capacitor.isNativePlatform()) return;
   try {
-    await StatusBar.setStyle({ style: Style.Dark }); // light text on the dark board
+    await StatusBar.setStyle({ style: Style.Light }); // light icons on the dark navy bar
     if (platform === 'android') {
       await StatusBar.setOverlaysWebView({ overlay: false });
       await StatusBar.setBackgroundColor({ color: '#0f1726' });
