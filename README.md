@@ -1,9 +1,9 @@
 # Metropoly 3D — Android & iOS app
 
 Native app wrapper for **[wriest.com](https://wriest.com)** (Metropoly 3D), built with
-[Capacitor 8](https://capacitorjs.com). One codebase: the game itself lives in
-[logysys/monopoly-3d](https://github.com/logysys/monopoly-3d); this repo packages its web build
-as real Android and iOS apps.
+[Capacitor 8](https://capacitorjs.com). The game source and this app repository are
+**private and proprietary** (not open source, not publicly viewable). This repo packages
+the game's web build as real Android and iOS apps.
 
 | | |
 | --- | --- |
@@ -18,7 +18,7 @@ as real Android and iOS apps.
 **The game is bundled inside the app**, not loaded from the website.
 
 ```
-logysys/monopoly-3d  ──(scripts/build-web.mjs: vite build with VITE_API_ORIGIN=https://wriest.com)──▶  www/
+logysys/wriest.com  ──(scripts/build-web.mjs: vite build with VITE_API_ORIGIN=https://wriest.com)──▶  www/
 www/ + shell/app-shell.ts (native glue)  ──(cap sync)──▶  android/  ios/
 ```
 
@@ -31,8 +31,7 @@ www/ + shell/app-shell.ts (native glue)  ──(cap sync)──▶  android/  io
 * **Auth:** the app runs on `capacitor://localhost` (iOS) / `https://localhost` (Android), where
   wriest.com's `__Host-` cookies are blocked third-party cookies. So the API has a small
   **bearer-token mode** for these two origins only (CORS without credentials, token returned
-  only to app origins, CSRF header still required). See `MOBILE_APP.md` in monopoly-3d
-  (branch `feature/mobile-app-support`). It is live on wriest.com.
+  only to app origins, CSRF header still required). See `MOBILE_APP.md` in the private game source (branch `main-source`). It is live on wriest.com.
 * `shell/app-shell.ts` (bundled to `www/app-shell.js` and injected into every page) adds:
   status bar styling, splash screen hide after the game boots, **Android back button**
   (closes the open dialog/sheet → leaves account screens → leaves static pages → minimises the
@@ -63,7 +62,7 @@ Portrait and landscape are both allowed (all four on iPad). The game already pad
 
 ```
 capacitor.config.json      app id, name, splash / status bar config
-game.ref                   monopoly-3d branch/tag/commit the app bundles
+game.ref                   wriest.com branch/tag/commit the app bundles (currently feature/phase3-1.21)
 scripts/build-web.mjs      clone + build the game into www/
 shell/app-shell.ts         native glue (back button, deep links, splash, status bar)
 resources/logo-mark.svg    icon artwork (same drawing as the site favicon)
@@ -93,15 +92,15 @@ Requirements: Node 22+, and
 * iOS: a Mac with Xcode 16+ (Capacitor 8 uses Swift Package Manager, no CocoaPods).
 
 ```bash
-git clone https://github.com/logysys/metropoly-mobile.git
+# Clone this private repository with an account or token that has access, then:
 cd metropoly-mobile
 npm install                       # also restores icons/splash/gradle wrapper
 
 # Build the game into www/ and copy it into both native projects.
-# monopoly-3d is private: either point at a local checkout ...
-GAME_DIR=../monopoly-3d npm run build
+# Game source is the private wriest.com repository (GAME_REPO_TOKEN must have Contents: read):
+GAME_DIR=../wriest.com npm run build
 # ... or let the script clone it with a read token:
-GAME_REPO_TOKEN=github_pat_xxx npm run build
+GAME_REPO_TOKEN=<token-with-repo-read-access> npm run build
 ```
 
 Choose what game version ships by editing `game.ref` (branch, tag or commit), or pass
@@ -115,7 +114,7 @@ npm run android:open     # Android Studio
 npm run ios:open         # Xcode → pick a simulator or your iPhone → ▶
 ```
 
-Debug APK only: `GAME_DIR=../monopoly-3d npm run android:debug` →
+Debug APK only: `GAME_DIR=../wriest.com npm run android:debug` →
 `android/app/build/outputs/apk/debug/app-debug.apk`.
 
 Debug builds allow Chrome remote debugging (`chrome://inspect`); release builds do not.
@@ -133,7 +132,7 @@ Repository secrets:
 
 | Secret | Needed for |
 | --- | --- |
-| `GAME_REPO_TOKEN` | **required** — fine-grained token with *Contents: read* on `logysys/monopoly-3d` |
+| `GAME_REPO_TOKEN` | **required** (the game source is private) — fine-grained token with *Contents: read* on the game repository |
 | `ANDROID_KEYSTORE_BASE64` | release AAB — `base64 -w0 upload.jks` |
 | `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD` | release AAB |
 
@@ -152,13 +151,13 @@ The signed release APK is offered at <https://wriest.com/download/>.
 1. Build with the release key (kept outside git; ask the owner, paths below), with a higher
    `VERSION_CODE` every time:
    ```bash
-   GAME_DIR=../monopoly-3d npm run build
+   GAME_DIR=../wriest.com npm run build
    cd android && ANDROID_KEYSTORE_PATH=... ANDROID_KEYSTORE_PASSWORD=... ANDROID_KEY_ALIAS=metropoly \
      ANDROID_KEY_PASSWORD=... VERSION_CODE=2 VERSION_NAME=1.0.1 ./gradlew assembleRelease
    ```
-2. Publish: `monopoly-3d/server/deploy/publish-apk.sh android/app/build/outputs/apk/release/app-release.apk 1.0.1 2`
+2. Publish: `wriest.com/server/deploy/publish-apk.sh android/app/build/outputs/apk/release/app-release.apk 1.0.1 2`
    (uploads `/download/metropoly-3d-1.0.1.apk`, repoints `/download/metropoly-3d.apk`, writes `/download/latest.json`).
-3. Update version, size, date and SHA-256 in monopoly-3d `public/download/index.html` and deploy the site.
+3. Update version, size, date and SHA-256 in wriest.com `public/download/index.html` and deploy the site.
 
 **Always sign with the same key** (`metropoly-release.jks`, alias `metropoly`, certificate SHA-256
 `FF:5C:E1:B0:…:3E:18:40`), or Android refuses the update over an installed copy. The same key can
@@ -180,7 +179,7 @@ be used as the Google Play upload key. The key and its passwords are stored on t
    keyAlias=upload
    keyPassword=...
    ```
-   and run `GAME_DIR=../monopoly-3d npm run android:release` →
+   and run `GAME_DIR=../wriest.com npm run android:release` →
    `android/app/build/outputs/bundle/release/app-release.aab`.
 4. Play Console → Create app → fill the store listing, content rating, **Data safety**
    (account email + username, gameplay stats; data deletion available in-app and on the site),
