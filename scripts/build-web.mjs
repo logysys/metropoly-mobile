@@ -1,9 +1,9 @@
-// Builds the Metropoly 3D web game (logysys/monopoly-3d) for the app and copies it into www/.
+// Builds the Metropoly 3D web game (logysys/wriest.com) for the app and copies it into www/.
 //
-//   GAME_DIR=/path/to/monopoly-3d   use an existing checkout (skips the clone)
+//   GAME_DIR=/path/to/wriest.com    use an existing checkout (skips the clone)
 //   GAME_REF=<branch|tag|sha>       what to build (default: contents of game.ref)
-//   GAME_REPO=<git url>             default https://github.com/logysys/monopoly-3d.git
-//   GAME_REPO_TOKEN=<token>         read token for the private repo (CI secret)
+//   GAME_REPO=<git url>             default private game repo https://github.com/logysys/wriest.com.git (auth required)
+//   GAME_REPO_TOKEN=<token>         read token with access to logysys/wriest.com (CI secret; required if the repo is private)
 //   API_ORIGIN=https://wriest.com   where the app sends /api calls
 import { execFileSync } from 'node:child_process';
 import { cpSync, existsSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
@@ -18,7 +18,7 @@ const extraEnv = { VITE_API_ORIGIN: API_ORIGIN, VITE_PUBLIC_ORIGIN: API_ORIGIN }
 let game = process.env.GAME_DIR ? resolve(process.env.GAME_DIR) : join(root, '.game');
 if (!process.env.GAME_DIR) {
   const token = process.env.GAME_REPO_TOKEN;
-  const base = process.env.GAME_REPO || 'https://github.com/logysys/monopoly-3d.git';
+  const base = process.env.GAME_REPO || 'https://github.com/logysys/wriest.com.git';
   const url = token ? base.replace('https://', `https://x-access-token:${token}@`) : base;
   if (!existsSync(join(game, '.git'))) {
     rmSync(game, { recursive: true, force: true });
