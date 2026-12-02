@@ -4,7 +4,9 @@
   "private": true,
   "description": "Metropoly 3D (wriest.com) for Android and iOS, built with Capacitor.",
   "type": "module",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "postinstall": "node scripts/restore-binaries.mjs",
     "web": "node scripts/build-web.mjs",
@@ -22,6 +24,7 @@
     "@capacitor/android": "^8.6.3",
     "@capacitor/app": "^8.1.2",
     "@capacitor/core": "^8.6.3",
+    "@capacitor/haptics": "^8.0.2",
     "@capacitor/ios": "^8.6.3",
     "@capacitor/splash-screen": "^8.0.2",
     "@capacitor/status-bar": "^8.0.4"

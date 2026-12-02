@@ -2,10 +2,11 @@
  * Native glue injected into the bundled wriest.com build (see scripts/build-web.mjs).
  * The game itself stays a normal web app; this file only adds what a phone app needs:
  * status bar + splash, the Android back button, deep links from wriest.com, and
- * pause/resume hooks.
+ * pause/resume hooks, and native haptics.
  */
 import { App, type URLOpenListenerEvent } from '@capacitor/app';
 import { Capacitor } from '@capacitor/core';
+import { Haptics, ImpactStyle } from '@capacitor/haptics';
 import { SplashScreen } from '@capacitor/splash-screen';
 import { StatusBar, Style } from '@capacitor/status-bar';
 
@@ -70,6 +71,16 @@ function openDeepLink(url: string | undefined) {
   else location.assign(target);
 }
 
+/** Native haptics for the game (it falls back to navigator.vibrate in browsers): short ticks are light taps, longer patterns a medium thump. */
+function setupHaptics() {
+  if (!Capacitor.isNativePlatform()) return;
+  (window as unknown as { m3dNativeHaptic?: (p: number | number[]) => void }).m3dNativeHaptic = (pattern) => {
+    const total = Array.isArray(pattern) ? pattern.reduce((a, b) => a + b, 0) : pattern;
+    const style = total <= 12 ? ImpactStyle.Light : total <= 40 ? ImpactStyle.Medium : ImpactStyle.Heavy;
+    void Haptics.impact({ style }).catch(() => undefined);
+  };
+}
+
 const modalOpen = () => {
   const m = document.getElementById('modal');
   return !!m && !m.classList.contains('hidden');
@@ -77,6 +88,17 @@ const modalOpen = () => {
 const overlayState = () => `${modalOpen()}|${document.querySelectorAll('.sheet-head').length}|${document.querySelectorAll('[role="dialog"]').length}`;
 
 async function onBack(canGoBack: boolean) {
+  // 0. The game's own layers (Go Board panels, build drawer, tour, dialogs) answer first, newest on top.
+  const handlers = (window as unknown as { m3dBackHandlers?: Array<() => boolean> }).m3dBackHandlers;
+  if (handlers) {
+    for (let i = handlers.length - 1; i >= 0; i--) {
+      try {
+        if (handlers[i]()) return;
+      } catch {
+        // a broken handler must never trap the back button
+      }
+    }
+  }
   // 1. Close whatever is open (modal, chat/trade sheet, admin panel): the game already does this on Escape.
   const before = overlayState();
   document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
@@ -100,6 +122,7 @@ async function onBack(canGoBack: boolean) {
 
 async function main() {
   void setupChrome();
+  setupHaptics();
   // Keep the splash up until the game has booted (main.ts adds .app-ready), so the
   // crawlable landing markup in index.html never flashes on slow phones.
   const root = document.documentElement;
