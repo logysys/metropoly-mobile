@@ -12,7 +12,7 @@ the game's web build as real Android and iOS apps.
 | Min OS | Android 7.0 (API 24), iOS 15 |
 | Target | Android API 36, latest Xcode / iOS SDK |
 | API | `https://wriest.com/api` |
-| Current Android | 1.7.1 (versionCode 12), bundles site 1.25.1 (Go Board start fix after a stale cache) from `feature/parity-1.25` |
+| Current Android | 1.8.0 (versionCode 13), bundles site 1.26.0 (the classic table game is removed; the Go Board is the whole game) from `feature/goboard-1.26` |
 
 ## How it works (architecture)
 
