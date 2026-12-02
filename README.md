@@ -12,7 +12,7 @@ the game's web build as real Android and iOS apps.
 | Min OS | Android 7.0 (API 24), iOS 15 |
 | Target | Android API 36, latest Xcode / iOS SDK |
 | API | `https://wriest.com/api` |
-| Current Android | 1.8.1 (versionCode 14), bundles site 1.27.0 (polish pass: Update bar, faster start, dialog and layout fixes; the Go Board is the whole game) from `feature/polish-1.27` |
+| Current Android | 1.9.0 (versionCode 15), bundles site 1.28.0 (design pass: one look everywhere, first-run tour, bottom nav, native haptics via `@capacitor/haptics`, back button closes game panels first) from `feature/uiux-1.28` |
 
 ## How it works (architecture)
 
