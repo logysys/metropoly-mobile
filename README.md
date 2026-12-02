@@ -62,7 +62,7 @@ Portrait and landscape are both allowed (all four on iPad). The game already pad
 
 ```
 capacitor.config.json      app id, name, splash / status bar config
-game.ref                   wriest.com branch/tag/commit the app bundles (currently feature/phase3-1.21)
+game.ref                   wriest.com branch/tag/commit the app bundles (currently feature/graphics-1.22)
 scripts/build-web.mjs      clone + build the game into www/
 shell/app-shell.ts         native glue (back button, deep links, splash, status bar)
 resources/logo-mark.svg    icon artwork (same drawing as the site favicon)
