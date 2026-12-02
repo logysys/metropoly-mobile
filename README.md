@@ -1,9 +1,9 @@
 # Metropoly 3D — Android & iOS app
 
 Native app wrapper for **[wriest.com](https://wriest.com)** (Metropoly 3D), built with
-[Capacitor 8](https://capacitorjs.com). One codebase: the game itself lives in
-[logysys/wriest.com](https://github.com/logysys/wriest.com); this repo packages its web build
-as real Android and iOS apps.
+[Capacitor 8](https://capacitorjs.com). The game source and this app repository are
+**private and proprietary** (not open source, not publicly viewable). This repo packages
+the game's web build as real Android and iOS apps.
 
 | | |
 | --- | --- |
@@ -31,7 +31,7 @@ www/ + shell/app-shell.ts (native glue)  ──(cap sync)──▶  android/  io
 * **Auth:** the app runs on `capacitor://localhost` (iOS) / `https://localhost` (Android), where
   wriest.com's `__Host-` cookies are blocked third-party cookies. So the API has a small
   **bearer-token mode** for these two origins only (CORS without credentials, token returned
-  only to app origins, CSRF header still required). See `MOBILE_APP.md` in logysys/wriest.com (branch `main-source`). It is live on wriest.com.
+  only to app origins, CSRF header still required). See `MOBILE_APP.md` in the private game source (branch `main-source`). It is live on wriest.com.
 * `shell/app-shell.ts` (bundled to `www/app-shell.js` and injected into every page) adds:
   status bar styling, splash screen hide after the game boots, **Android back button**
   (closes the open dialog/sheet → leaves account screens → leaves static pages → minimises the
@@ -92,15 +92,15 @@ Requirements: Node 22+, and
 * iOS: a Mac with Xcode 16+ (Capacitor 8 uses Swift Package Manager, no CocoaPods).
 
 ```bash
-git clone https://github.com/logysys/metropoly-mobile.git
+# Clone this private repository with an account or token that has access, then:
 cd metropoly-mobile
 npm install                       # also restores icons/splash/gradle wrapper
 
 # Build the game into www/ and copy it into both native projects.
-# Game source is logysys/wriest.com (GAME_REPO_TOKEN must have Contents: read if the repo is private):
+# Game source is the private wriest.com repository (GAME_REPO_TOKEN must have Contents: read):
 GAME_DIR=../wriest.com npm run build
 # ... or let the script clone it with a read token:
-GAME_REPO_TOKEN=github_pat_xxx npm run build
+GAME_REPO_TOKEN=<token-with-repo-read-access> npm run build
 ```
 
 Choose what game version ships by editing `game.ref` (branch, tag or commit), or pass
@@ -132,7 +132,7 @@ Repository secrets:
 
 | Secret | Needed for |
 | --- | --- |
-| `GAME_REPO_TOKEN` | **required** if the game repo is private — fine-grained token with *Contents: read* on `logysys/wriest.com` |
+| `GAME_REPO_TOKEN` | **required** (the game source is private) — fine-grained token with *Contents: read* on the game repository |
 | `ANDROID_KEYSTORE_BASE64` | release AAB — `base64 -w0 upload.jks` |
 | `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD` | release AAB |
 

@@ -2,7 +2,7 @@
 //
 //   GAME_DIR=/path/to/wriest.com    use an existing checkout (skips the clone)
 //   GAME_REF=<branch|tag|sha>       what to build (default: contents of game.ref)
-//   GAME_REPO=<git url>             default https://github.com/logysys/wriest.com.git
+//   GAME_REPO=<git url>             default private game repo https://github.com/logysys/wriest.com.git (auth required)
 //   GAME_REPO_TOKEN=<token>         read token with access to logysys/wriest.com (CI secret; required if the repo is private)
 //   API_ORIGIN=https://wriest.com   where the app sends /api calls
 import { execFileSync } from 'node:child_process';
