@@ -12,7 +12,7 @@ the game's web build as real Android and iOS apps.
 | Min OS | Android 7.0 (API 24), iOS 15 |
 | Target | Android API 36, latest Xcode / iOS SDK |
 | API | `https://wriest.com/api` |
-| Current Android | 1.5.1 (versionCode 8), bundles site 1.23.1 from `feature/round2-1.23` |
+| Current Android | 1.6.0 (versionCode 9), bundles site 1.24.0 (Go Board) from `feature/parity-1.24` |
 
 ## How it works (architecture)
 
