@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="Monopoly Rush"><title>Monopoly Rush</title><defs>
+<linearGradient id="bgg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a46d2"/><stop offset="1" stop-color="#1c1456"/></linearGradient>
+<radialGradient id="glowg" cx=".5" cy=".42" r=".55"><stop offset="0" stop-color="#ffd54a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd54a" stop-opacity="0"/></radialGradient>
+<linearGradient id="dieg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffdf4"/><stop offset="1" stop-color="#f0dfb2"/></linearGradient>
+<linearGradient id="goldg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0a8"/><stop offset=".5" stop-color="#ffc928"/><stop offset="1" stop-color="#f08a00"/></linearGradient>
+<linearGradient id="hillg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#52e07c"/><stop offset="1" stop-color="#139a47"/></linearGradient>
+</defs><rect width="512" height="512" fill="none"/><g transform="translate(51 51) scale(.8)"><rect width="512" height="512" fill="url(#glowg)" opacity="0"/><g transform="translate(200 258) rotate(-14)" stroke-linecap="round" fill="none"><line x1="-156.0" y1="-62.0" x2="-6.0" y2="-62.0" stroke="#ffc928" stroke-width="13.0" opacity="1.0"/><line x1="-216.0" y1="0.0" x2="-26.0" y2="0.0" stroke="#ffc928" stroke-width="13.0" opacity="0.85"/><line x1="-126.0" y1="62.0" x2="-6.0" y2="62.0" stroke="#ffc928" stroke-width="13.0" opacity="0.65"/></g><g transform="translate(292 244) rotate(-14)">
+<rect x="-109.0" y="-93.7" width="218.0" height="218.0" rx="48.0" fill="#c99a2e"/>
+<rect x="-109.0" y="-109.0" width="218.0" height="218.0" rx="48.0" fill="url(#dieg)" stroke="url(#goldg)" stroke-width="10.9"/>
+<circle cx="-52.3" cy="-52.3" r="20.7" fill="#2a1d78"/><circle cx="52.3" cy="-52.3" r="20.7" fill="#2a1d78"/><circle cx="0.0" cy="0.0" r="20.7" fill="#2a1d78"/><circle cx="-52.3" cy="52.3" r="20.7" fill="#2a1d78"/><circle cx="52.3" cy="52.3" r="20.7" fill="#2a1d78"/></g></g></svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="Monopoly Rush app icon"><title>Monopoly Rush app icon</title><defs>
+<linearGradient id="bgs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a46d2"/><stop offset="1" stop-color="#1c1456"/></linearGradient>
+<radialGradient id="glows" cx=".5" cy=".42" r=".55"><stop offset="0" stop-color="#ffd54a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd54a" stop-opacity="0"/></radialGradient>
+<linearGradient id="dies" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffdf4"/><stop offset="1" stop-color="#f0dfb2"/></linearGradient>
+<linearGradient id="golds" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0a8"/><stop offset=".5" stop-color="#ffc928"/><stop offset="1" stop-color="#f08a00"/></linearGradient>
+<linearGradient id="hills" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#52e07c"/><stop offset="1" stop-color="#139a47"/></linearGradient>
+</defs><rect width="512" height="512" fill="url(#bgs)"/><g ><rect width="512" height="512" fill="url(#glows)"/><g transform="translate(0.0 0.0) scale(1.0)"><ellipse cx="256" cy="548" rx="400" ry="150" fill="url(#hills)"/><ellipse cx="256" cy="548" rx="400" ry="150" fill="none" stroke="#0f7a37" stroke-width="0"/><g transform="translate(408 452) scale(1.0)">
+<path d="M-14 0 L-9 -62 L9 -62 L14 0 Z" fill="#fffdf4"/>
+<path d="M-12 -18 L-10.4 -32 L10.4 -32 L12 -18 Z M-8.6 -46 L-7.7 -56 L7.7 -56 L8.6 -46 Z" fill="#ff4f6d"/>
+<rect x="-11" y="-72" width="22" height="10" rx="3" fill="#2a1d78"/>
+<path d="M-9 -72 A9 9 0 0 1 9 -72 Z" fill="#ffd54a"/>
+</g><g transform="translate(200 258) rotate(-14)" stroke-linecap="round" fill="none"><line x1="-156.0" y1="-62.0" x2="-6.0" y2="-62.0" stroke="#ffc928" stroke-width="13.0" opacity="1.0"/><line x1="-216.0" y1="0.0" x2="-26.0" y2="0.0" stroke="#ffc928" stroke-width="13.0" opacity="0.85"/><line x1="-126.0" y1="62.0" x2="-6.0" y2="62.0" stroke="#ffc928" stroke-width="13.0" opacity="0.65"/></g><g transform="translate(292 244) rotate(-14)">
+<rect x="-109.0" y="-93.7" width="218.0" height="218.0" rx="48.0" fill="#c99a2e"/>
+<rect x="-109.0" y="-109.0" width="218.0" height="218.0" rx="48.0" fill="url(#dies)" stroke="url(#golds)" stroke-width="10.9"/>
+<circle cx="-52.3" cy="-52.3" r="20.7" fill="#2a1d78"/><circle cx="52.3" cy="-52.3" r="20.7" fill="#2a1d78"/><circle cx="0.0" cy="0.0" r="20.7" fill="#2a1d78"/><circle cx="-52.3" cy="52.3" r="20.7" fill="#2a1d78"/><circle cx="52.3" cy="52.3" r="20.7" fill="#2a1d78"/></g></g></g></svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="Monopoly Rush"><title>Monopoly Rush</title><defs>
+<linearGradient id="bgb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a46d2"/><stop offset="1" stop-color="#1c1456"/></linearGradient>
+<radialGradient id="glowb" cx=".5" cy=".42" r=".55"><stop offset="0" stop-color="#ffd54a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd54a" stop-opacity="0"/></radialGradient>
+<linearGradient id="dieb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffdf4"/><stop offset="1" stop-color="#f0dfb2"/></linearGradient>
+<linearGradient id="goldb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0a8"/><stop offset=".5" stop-color="#ffc928"/><stop offset="1" stop-color="#f08a00"/></linearGradient>
+<linearGradient id="hillb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#52e07c"/><stop offset="1" stop-color="#139a47"/></linearGradient>
+</defs><rect width="512" height="512" fill="url(#bgb)"/><rect width="512" height="512" fill="url(#glowb)"/><ellipse cx="256" cy="560" rx="420" ry="150" fill="url(#hillb)"/></svg>
