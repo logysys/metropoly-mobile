@@ -1,43 +1,43 @@
-# Metropoly 3D — Android & iOS app
+# Monopoly Rush — Android & iOS app
 
-Native app wrapper for **[wriest.com](https://wriest.com)** (Metropoly 3D), built with
+Native app wrapper for **[monopolyrush.com](https://monopolyrush.com)** (Monopoly Rush), built with
 [Capacitor 8](https://capacitorjs.com). The game source and this app repository are
 **private and proprietary** (not open source, not publicly viewable). This repo packages
 the game's web build as real Android and iOS apps.
 
 | | |
 | --- | --- |
-| App name | Metropoly 3D |
-| Bundle / application id | `com.wriest.metropoly` |
+| App name | Monopoly Rush |
+| Bundle / application id | `com.wriest.metropoly` (unchanged from the Metropoly 3D days so installed apps update in place) |
 | Min OS | Android 7.0 (API 24), iOS 15 |
 | Target | Android API 36, latest Xcode / iOS SDK |
-| API | `https://wriest.com/api` |
-| Current Android | 1.9.0 (versionCode 15), bundles site 1.28.0 (design pass: one look everywhere, first-run tour, bottom nav, native haptics via `@capacitor/haptics`, back button closes game panels first) from `feature/uiux-1.28` |
+| API | `https://monopolyrush.com/api` |
+| Current Android | 1.10.0 (versionCode 16), bundles site 1.29.0 (renamed Monopoly Rush: new name, icon, adaptive + themed icon, splash; talks to `https://monopolyrush.com`; apps 1.0–1.9 keep working through `https://wriest.com/api`) from `feature/rush-1.29` |
 
 ## How it works (architecture)
 
 **The game is bundled inside the app**, not loaded from the website.
 
 ```
-logysys/wriest.com  ──(scripts/build-web.mjs: vite build with VITE_API_ORIGIN=https://wriest.com)──▶  www/
+logysys/wriest.com  ──(scripts/build-web.mjs: vite build with VITE_API_ORIGIN=https://monopolyrush.com)──▶  www/
 www/ + shell/app-shell.ts (native glue)  ──(cap sync)──▶  android/  ios/
 ```
 
 * The app opens instantly and works **offline** for local and vs-bot games; online rooms use
   PeerJS (WebRTC) exactly like the website; only accounts / stats / saved games call
-  `https://wriest.com/api`.
+  `https://monopolyrush.com/api`.
 * App stores treat this as a real app, not a "website in a frame" (Apple guideline 4.2 rejects
   thin web wrappers; a remote-URL wrapper would also break offline and mean every web deploy
   silently changes the shipped app).
 * **Auth:** the app runs on `capacitor://localhost` (iOS) / `https://localhost` (Android), where
-  wriest.com's `__Host-` cookies are blocked third-party cookies. So the API has a small
+  monopolyrush.com's `__Host-` cookies are blocked third-party cookies. So the API has a small
   **bearer-token mode** for these two origins only (CORS without credentials, token returned
-  only to app origins, CSRF header still required). See `MOBILE_APP.md` in the private game source (branch `main-source`). It is live on wriest.com.
+  only to app origins, CSRF header still required). See `MOBILE_APP.md` in the private game source (branch `main-source`). It is live on monopolyrush.com.
 * `shell/app-shell.ts` (bundled to `www/app-shell.js` and injected into every page) adds:
   status bar styling, splash screen hide after the game boots, **Android back button**
   (closes the open dialog/sheet → leaves account screens → leaves static pages → minimises the
   app on the home screen, never kills a live table), and **deep links**.
-* Invite / spectate links shared from the app point at `https://wriest.com/?room=CODE`, so
+* Invite / spectate links shared from the app point at `https://monopolyrush.com/?room=CODE`, so
   friends without the app can join in a browser.
 
 ### Deep links
@@ -45,9 +45,9 @@ www/ + shell/app-shell.ts (native glue)  ──(cap sync)──▶  android/  io
 | Link | Opens |
 | --- | --- |
 | `metropoly://room/ABCD` | join room ABCD (works now, both platforms) |
-| `https://wriest.com/?room=ABCD` | same, once the site files below are published |
+| `https://monopolyrush.com/?room=ABCD` | same, once the site files below are published |
 
-`https://` links need two files on wriest.com (templates in `docs/well-known/`, nginx snippet in
+`https://` links need two files on monopolyrush.com (templates in `docs/well-known/`, nginx snippet in
 `docs/nginx-well-known.conf`):
 
 * Android: `/.well-known/assetlinks.json` with the **Play App Signing** SHA-256 fingerprint.
@@ -105,7 +105,7 @@ GAME_REPO_TOKEN=<token-with-repo-read-access> npm run build
 ```
 
 Choose what game version ships by editing `game.ref` (branch, tag or commit), or pass
-`GAME_REF=...`. `API_ORIGIN` defaults to `https://wriest.com`.
+`GAME_REF=...`. `API_ORIGIN` defaults to `https://monopolyrush.com`.
 
 ## Run
 
@@ -145,9 +145,9 @@ as below, or add fastlane match later.
 Bump the version first: Android uses `VERSION_CODE` / `VERSION_NAME` env vars (CI sets the
 code to the run number); iOS uses *Version* / *Build* in Xcode (target App → General).
 
-### Direct download from wriest.com (live now)
+### Direct download from monopolyrush.com (live now)
 
-The signed release APK is offered at <https://wriest.com/download/>.
+The signed release APK is offered at <https://monopolyrush.com/download/>.
 
 1. Build with the release key (kept outside git; ask the owner, paths below), with a higher
    `VERSION_CODE` every time:
@@ -158,7 +158,7 @@ The signed release APK is offered at <https://wriest.com/download/>.
    ```
 2. Publish: `wriest.com/server/deploy/publish-apk.sh android/app/build/outputs/apk/release/app-release.apk 1.0.1 2`
    (uploads `/download/metropoly-3d-1.0.1.apk`, repoints `/download/metropoly-3d.apk`, writes `/download/latest.json`).
-3. Update version, size, date and SHA-256 in wriest.com `public/download/index.html` and deploy the site.
+3. Update version, size, date and SHA-256 in monopolyrush.com `public/download/index.html` and deploy the site.
 
 **Always sign with the same key** (`metropoly-release.jks`, alias `metropoly`, certificate SHA-256
 `FF:5C:E1:B0:…:3E:18:40`), or Android refuses the update over an installed copy. The same key can
@@ -184,11 +184,11 @@ be used as the Google Play upload key. The key and its passwords are stored on t
    `android/app/build/outputs/bundle/release/app-release.aab`.
 4. Play Console → Create app → fill the store listing, content rating, **Data safety**
    (account email + username, gameplay stats; data deletion available in-app and on the site),
-   privacy policy URL `https://wriest.com/privacy/`.
+   privacy policy URL `https://monopolyrush.com/privacy/`.
 5. Upload the `.aab` to *Internal testing* first, then Production. New personal developer
    accounts must run a closed test (12+ testers for 14 days) before production access.
 6. Copy the **App signing key SHA-256** (Test and release → App integrity) into
-   `docs/well-known/assetlinks.json` and publish it on wriest.com for `https://` deep links.
+   `docs/well-known/assetlinks.json` and publish it on monopolyrush.com for `https://` deep links.
 
 ### Apple App Store
 
@@ -198,13 +198,13 @@ be used as the Google Play upload key. The key and its passwords are stored on t
    capability (or remove it if you do not want `https://` deep links).
 3. App Store Connect → My Apps → **+** → new app with that bundle id. Fill privacy details
    (declare email and username as data linked to the user), age rating, privacy
-   URL `https://wriest.com/privacy/`, support URL `https://wriest.com/contact/`.
+   URL `https://monopolyrush.com/privacy/`, support URL `https://monopolyrush.com/contact/`.
 4. Xcode → *Any iOS Device* → **Product → Archive** → *Distribute App* → App Store Connect.
 5. Test with TestFlight, then submit for review. Review notes: provide a demo login, mention
    online play uses WebRTC peer-to-peer and that accounts can be deleted in-app
    (Dashboard → Delete account), which Apple requires.
 6. Put your Team ID into `docs/well-known/apple-app-site-association` and publish it on
-   wriest.com.
+   monopolyrush.com.
 
 ## Updating the game in the app
 
