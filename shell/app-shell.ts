@@ -1,7 +1,7 @@
 /**
- * Native glue injected into the bundled wriest.com build (see scripts/build-web.mjs).
+ * Native glue injected into the bundled Monopoly Rush web build (see scripts/build-web.mjs).
  * The game itself stays a normal web app; this file only adds what a phone app needs:
- * status bar + splash, the Android back button, deep links from wriest.com, and
+ * status bar + splash, the Android back button, deep links from monopolyrush.com, and
  * pause/resume hooks, and native haptics.
  */
 import { App, type URLOpenListenerEvent } from '@capacitor/app';
@@ -10,7 +10,8 @@ import { Haptics, ImpactStyle } from '@capacitor/haptics';
 import { SplashScreen } from '@capacitor/splash-screen';
 import { StatusBar, Style } from '@capacitor/status-bar';
 
-const PUBLIC_HOSTS = ['wriest.com', 'www.wriest.com'];
+// monopolyrush.com is the current site; wriest.com is the old address, still recognised in shared links.
+const PUBLIC_HOSTS = ['monopolyrush.com', 'www.monopolyrush.com', 'wriest.com', 'www.wriest.com'];
 const platform = Capacitor.getPlatform(); // 'ios' | 'android' | 'web'
 
 document.documentElement.classList.add('native-app', `platform-${platform}`);
@@ -38,7 +39,7 @@ function hideSplash() {
   setTimeout(() => void SplashScreen.hide({ fadeOutDuration: 0 }).catch(() => undefined), 700);
 }
 
-/** Map https://wriest.com/<path>?room=CODE#/route to the same place inside the bundled app. */
+/** Map https://monopolyrush.com/<path>?room=CODE#/route to the same place inside the bundled app. */
 export function localTarget(url: string): string | null {
   let u: URL;
   try {
