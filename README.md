@@ -12,7 +12,7 @@ the game's web build as real Android and iOS apps.
 | Min OS | Android 7.0 (API 24), iOS 15 |
 | Target | Android API 36, latest Xcode / iOS SDK |
 | API | `https://monopolyrush.com/api` |
-| Current Android | 1.10.0 (versionCode 16), bundles site 1.29.0 (renamed Monopoly Rush: new name, icon, adaptive + themed icon, splash; talks to `https://monopolyrush.com`; apps 1.0–1.9 keep working through `https://wriest.com/api`) from `feature/rush-1.29` |
+| Current Android | 1.11.0 (versionCode 17), bundles site 1.35.0 (`98f01fc`: real raids, flash events, Crew Regatta, Quick Wins and live alerts, the UI and UX pass, and **Live Board** live multiplayer; `?room=CODE` and `metropoly://room/CODE` links open a Live Board room). Previous: 1.10.0 (versionCode 16), site 1.29.0 from `feature/rush-1.29` |
 
 ## How it works (architecture)
 
