@@ -1,16 +1,16 @@
-// Builds the Metropoly 3D web game (logysys/wriest.com) for the app and copies it into www/.
+// Builds the Monopoly Rush web game (logysys/wriest.com) for the app and copies it into www/.
 //
 //   GAME_DIR=/path/to/wriest.com    use an existing checkout (skips the clone)
 //   GAME_REF=<branch|tag|sha>       what to build (default: contents of game.ref)
 //   GAME_REPO=<git url>             default private game repo https://github.com/logysys/wriest.com.git (auth required)
 //   GAME_REPO_TOKEN=<token>         read token with access to logysys/wriest.com (CI secret; required if the repo is private)
-//   API_ORIGIN=https://wriest.com   where the app sends /api calls
+//   API_ORIGIN=https://monopolyrush.com  where the app sends /api calls
 import { execFileSync } from 'node:child_process';
 import { cpSync, existsSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
 const root = resolve(new URL('..', import.meta.url).pathname);
-const API_ORIGIN = (process.env.API_ORIGIN || 'https://wriest.com').replace(/\/+$/, '');
+const API_ORIGIN = (process.env.API_ORIGIN || 'https://monopolyrush.com').replace(/\/+$/, '');
 const ref = process.env.GAME_REF || readFileSync(join(root, 'game.ref'), 'utf8').trim();
 const run = (cmd, args, cwd) => execFileSync(cmd, args, { cwd, stdio: 'inherit', env: { ...process.env, ...extraEnv } });
 const extraEnv = { VITE_API_ORIGIN: API_ORIGIN, VITE_PUBLIC_ORIGIN: API_ORIGIN };
@@ -36,7 +36,7 @@ const www = join(root, 'www');
 rmSync(www, { recursive: true, force: true });
 cpSync(dist, www, { recursive: true });
 
-// Static pages (leaderboard etc.) call the API with relative URLs; point them at wriest.com.
+// Static pages (leaderboard etc.) call the API with relative URLs; point them at monopolyrush.com.
 // Also inject the native shell script into every HTML page.
 let patched = 0;
 const walk = (dir) => {
