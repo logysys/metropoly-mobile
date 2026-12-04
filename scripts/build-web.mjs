@@ -1,6 +1,6 @@
-// Builds the Monopoly Rush web game (logysys/wriest.com, formerly monopoly-3d) for the app and copies it into www/.
+// Builds the Monopoly Rush web game (the GitHub repo logysys/wriest.com) for the app and copies it into www/.
 //
-//   GAME_DIR=/path/to/wriest.com    use an existing checkout (skips the clone)
+//   GAME_DIR=/path/to/game-repo     use an existing checkout (skips the clone)
 //   GAME_REF=<branch|tag|sha>       what to build (default: contents of game.ref)
 //   GAME_REPO=<git url>             default https://github.com/logysys/wriest.com.git
 //   GAME_REPO_TOKEN=<token>         read token for the private repo (CI secret)

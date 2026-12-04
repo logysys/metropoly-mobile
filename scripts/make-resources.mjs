@@ -1,5 +1,5 @@
 // Renders the store icon + splash source PNGs into assets/ from resources/logo-mark.svg
-// (the same drawing as wriest.com's favicon). @capacitor/assets then makes every size.
+// (the same drawing as the site's favicon). @capacitor/assets then makes every size.
 import { mkdirSync, readFileSync } from 'node:fs';
 import sharp from 'sharp';
 

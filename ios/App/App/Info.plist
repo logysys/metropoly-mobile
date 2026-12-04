@@ -7,7 +7,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleDisplayName</key>
-        <string>Metropoly 3D</string>
+        <string>Monopoly Rush</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -55,10 +55,10 @@
 	<array>
 		<dict>
 			<key>CFBundleURLName</key>
-			<string>com.wriest.metropoly</string>
+			<string>com.monopolyrush.app</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>metropoly</string>
+				<string>monopolyrush</string>
 			</array>
 		</dict>
 	</array>

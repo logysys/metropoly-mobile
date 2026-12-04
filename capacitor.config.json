@@ -1,6 +1,6 @@
 {
-  "appId": "com.wriest.metropoly",
-  "appName": "Metropoly 3D",
+  "appId": "com.monopolyrush.app",
+  "appName": "Monopoly Rush",
   "webDir": "www",
   "backgroundColor": "#0f1726",
   "server": {

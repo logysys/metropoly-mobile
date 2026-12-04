@@ -8,10 +8,10 @@ def signingValue = { String key, String envKey -> keystoreProps.getProperty(key)
 def releaseStore = signingValue('storeFile', 'ANDROID_KEYSTORE_PATH')
 
 android {
-    namespace = "com.wriest.metropoly"
+    namespace = "com.monopolyrush.app"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "com.wriest.metropoly"
+        applicationId "com.monopolyrush.app"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode((System.getenv('VERSION_CODE') ?: '1') as int)
