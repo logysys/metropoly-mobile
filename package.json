@@ -1,8 +1,8 @@
 {
-  "name": "metropoly-mobile",
+  "name": "monopoly-rush-mobile",
   "version": "1.0.0",
   "private": true,
-  "description": "Metropoly 3D (wriest.com) for Android and iOS, built with Capacitor.",
+  "description": "Monopoly Rush (monopolyrush.com) for Android and iOS, built with Capacitor.",
   "type": "module",
   "engines": {
     "node": ">=22"

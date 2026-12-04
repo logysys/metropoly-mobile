@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       game_ref:
-        description: wriest.com branch, tag or commit to bundle (default = game.ref)
+        description: game repo branch, tag or commit to bundle (default = game.ref)
         required: false
 
 concurrency:
@@ -15,7 +15,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  # logysys/wriest.com (the game, formerly monopoly-3d) is private: add a fine-grained token with "Contents: read" on it
+  # The game repo (logysys/wriest.com on GitHub) is private: add a fine-grained token with "Contents: read" on it
   # as the repository secret GAME_REPO_TOKEN.
   GAME_REPO_TOKEN: ${{ secrets.GAME_REPO_TOKEN }}
   GAME_REF: ${{ inputs.game_ref }}
@@ -77,7 +77,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: ${{ env.GAME_REPO_TOKEN != '' }}
         with:
-          name: metropoly-debug-apk
+          name: monopoly-rush-debug-apk
           path: android/app/build/outputs/apk/debug/*.apk
       - name: Signed release bundle (only when signing secrets exist)
         if: ${{ env.ANDROID_KEYSTORE_BASE64 != '' && env.GAME_REPO_TOKEN != '' }}
@@ -94,7 +94,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: ${{ hashFiles('android/app/build/outputs/bundle/release/*.aab') != '' }}
         with:
-          name: metropoly-release-aab
+          name: monopoly-rush-release-aab
           path: android/app/build/outputs/bundle/release/*.aab
 
   ios:
@@ -131,9 +131,9 @@ jobs:
           xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug \
             -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
             -derivedDataPath ios/DerivedData CODE_SIGNING_ALLOWED=NO build
-          cd ios/DerivedData/Build/Products/Debug-iphonesimulator && zip -qry "$GITHUB_WORKSPACE/Metropoly-simulator.app.zip" App.app
+          cd ios/DerivedData/Build/Products/Debug-iphonesimulator && zip -qry "$GITHUB_WORKSPACE/Monopoly-Rush-simulator.app.zip" App.app
       - uses: actions/upload-artifact@v4
         if: ${{ env.GAME_REPO_TOKEN != '' }}
         with:
-          name: metropoly-ios-simulator-app
-          path: Metropoly-simulator.app.zip
+          name: monopoly-rush-ios-simulator-app
+          path: Monopoly-Rush-simulator.app.zip

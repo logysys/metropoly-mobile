@@ -1,4 +1,4 @@
-package com.wriest.metropoly;
+package com.monopolyrush.app;
 
 import com.getcapacitor.BridgeActivity;
 

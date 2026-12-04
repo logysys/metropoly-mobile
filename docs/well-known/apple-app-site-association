@@ -2,9 +2,9 @@
   "applinks": {
     "details": [
       {
-        "appIDs": ["REPLACE_TEAM_ID.com.wriest.metropoly"],
+        "appIDs": ["REPLACE_TEAM_ID.com.monopolyrush.app"],
         "components": [
-          { "?": { "room": "?*" }, "comment": "invite links: https://wriest.com/?room=ABCD" },
+          { "?": { "room": "?*" }, "comment": "invite links: https://monopolyrush.com/?room=ABCD" },
           { "?": { "watch": "?*" }, "comment": "spectate links" },
           { "/": "/how-to-play/*" },
           { "/": "/leaderboard/*" }
