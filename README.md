@@ -11,7 +11,8 @@ as real Android and iOS apps.
 | Bundle / application id | `com.wriest.metropoly` |
 | Min OS | Android 7.0 (API 24), iOS 15 |
 | Target | Android API 36, latest Xcode / iOS SDK |
-| API | `https://wriest.com/api` |
+| API | `https://monopolyrush.com/api` |
+| Game source | [logysys/wriest.com](https://github.com/logysys/wriest.com) (formerly monopoly-3d), branch in `game.ref` (`main`) |
 
 ## How it works (architecture)
 
@@ -105,7 +106,7 @@ GAME_REPO_TOKEN=github_pat_xxx npm run build
 ```
 
 Choose what game version ships by editing `game.ref` (branch, tag or commit), or pass
-`GAME_REF=...`. `API_ORIGIN` defaults to `https://wriest.com`.
+`GAME_REF=...`. `API_ORIGIN` defaults to `https://monopolyrush.com`.
 
 ## Run
 
@@ -133,7 +134,7 @@ Repository secrets:
 
 | Secret | Needed for |
 | --- | --- |
-| `GAME_REPO_TOKEN` | **required** — fine-grained token with *Contents: read* on `logysys/monopoly-3d` |
+| `GAME_REPO_TOKEN` | **required** — fine-grained token with *Contents: read* on `logysys/wriest.com` |
 | `ANDROID_KEYSTORE_BASE64` | release AAB — `base64 -w0 upload.jks` |
 | `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD` | release AAB |
 

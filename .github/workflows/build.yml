@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       game_ref:
-        description: monopoly-3d branch, tag or commit to bundle (default = game.ref)
+        description: wriest.com branch, tag or commit to bundle (default = game.ref)
         required: false
 
 concurrency:
@@ -15,11 +15,11 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  # logysys/monopoly-3d is private: add a fine-grained token with "Contents: read" on it
+  # logysys/wriest.com (the game, formerly monopoly-3d) is private: add a fine-grained token with "Contents: read" on it
   # as the repository secret GAME_REPO_TOKEN.
   GAME_REPO_TOKEN: ${{ secrets.GAME_REPO_TOKEN }}
   GAME_REF: ${{ inputs.game_ref }}
-  API_ORIGIN: https://wriest.com
+  API_ORIGIN: https://monopolyrush.com
 
 jobs:
   android:
@@ -42,7 +42,7 @@ jobs:
       - name: Check GAME_REPO_TOKEN secret
         run: |
           if [ -z "$GAME_REPO_TOKEN" ]; then
-            echo "::error::Add the repository secret GAME_REPO_TOKEN (fine-grained token, Contents: read on logysys/monopoly-3d). See README > CI."
+            echo "::error::Add the repository secret GAME_REPO_TOKEN (fine-grained token, Contents: read on logysys/wriest.com). See README > CI."
             exit 1
           fi
       - run: npm ci
@@ -85,7 +85,7 @@ jobs:
       - name: Check GAME_REPO_TOKEN secret
         run: |
           if [ -z "$GAME_REPO_TOKEN" ]; then
-            echo "::error::Add the repository secret GAME_REPO_TOKEN (fine-grained token, Contents: read on logysys/monopoly-3d). See README > CI."
+            echo "::error::Add the repository secret GAME_REPO_TOKEN (fine-grained token, Contents: read on logysys/wriest.com). See README > CI."
             exit 1
           fi
       - run: npm ci
