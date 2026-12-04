@@ -127,14 +127,18 @@ Debug builds allow Chrome remote debugging (`chrome://inspect`); release builds 
 
 | Job | Output artifact |
 | --- | --- |
+| check | none: type check, `npm audit --audit-level=high`, and a fresh `npm ci` must leave the repo clean |
 | android (uses the SDK preinstalled on GitHub runners) | `metropoly-debug-apk` (installable debug APK); `metropoly-release-aab` when signing secrets exist |
 | ios (macOS runner) | unsigned device build (compile check) + `metropoly-ios-simulator-app` |
+
+Without `GAME_REPO_TOKEN` the android and ios jobs still build the native projects around a
+placeholder page (so CI shows whether they compile) and warn; they upload nothing.
 
 Repository secrets:
 
 | Secret | Needed for |
 | --- | --- |
-| `GAME_REPO_TOKEN` | **required** — fine-grained token with *Contents: read* on `logysys/wriest.com` |
+| `GAME_REPO_TOKEN` | **required to bundle the game** — fine-grained token with *Contents: read* on `logysys/wriest.com` |
 | `ANDROID_KEYSTORE_BASE64` | release AAB — `base64 -w0 upload.jks` |
 | `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD` | release AAB |
 
