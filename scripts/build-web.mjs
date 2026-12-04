@@ -1,16 +1,16 @@
-// Builds the Metropoly 3D web game (logysys/monopoly-3d) for the app and copies it into www/.
+// Builds the Monopoly Rush web game (logysys/wriest.com, formerly monopoly-3d) for the app and copies it into www/.
 //
-//   GAME_DIR=/path/to/monopoly-3d   use an existing checkout (skips the clone)
+//   GAME_DIR=/path/to/wriest.com    use an existing checkout (skips the clone)
 //   GAME_REF=<branch|tag|sha>       what to build (default: contents of game.ref)
-//   GAME_REPO=<git url>             default https://github.com/logysys/monopoly-3d.git
+//   GAME_REPO=<git url>             default https://github.com/logysys/wriest.com.git
 //   GAME_REPO_TOKEN=<token>         read token for the private repo (CI secret)
-//   API_ORIGIN=https://wriest.com   where the app sends /api calls
+//   API_ORIGIN=https://monopolyrush.com   where the app sends /api calls
 import { execFileSync } from 'node:child_process';
 import { cpSync, existsSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
 const root = resolve(new URL('..', import.meta.url).pathname);
-const API_ORIGIN = (process.env.API_ORIGIN || 'https://wriest.com').replace(/\/+$/, '');
+const API_ORIGIN = (process.env.API_ORIGIN || 'https://monopolyrush.com').replace(/\/+$/, '');
 const ref = process.env.GAME_REF || readFileSync(join(root, 'game.ref'), 'utf8').trim();
 const run = (cmd, args, cwd) => execFileSync(cmd, args, { cwd, stdio: 'inherit', env: { ...process.env, ...extraEnv } });
 const extraEnv = { VITE_API_ORIGIN: API_ORIGIN, VITE_PUBLIC_ORIGIN: API_ORIGIN };
@@ -18,7 +18,7 @@ const extraEnv = { VITE_API_ORIGIN: API_ORIGIN, VITE_PUBLIC_ORIGIN: API_ORIGIN }
 let game = process.env.GAME_DIR ? resolve(process.env.GAME_DIR) : join(root, '.game');
 if (!process.env.GAME_DIR) {
   const token = process.env.GAME_REPO_TOKEN;
-  const base = process.env.GAME_REPO || 'https://github.com/logysys/monopoly-3d.git';
+  const base = process.env.GAME_REPO || 'https://github.com/logysys/wriest.com.git';
   const url = token ? base.replace('https://', `https://x-access-token:${token}@`) : base;
   if (!existsSync(join(game, '.git'))) {
     rmSync(game, { recursive: true, force: true });
@@ -36,7 +36,7 @@ const www = join(root, 'www');
 rmSync(www, { recursive: true, force: true });
 cpSync(dist, www, { recursive: true });
 
-// Static pages (leaderboard etc.) call the API with relative URLs; point them at wriest.com.
+// Static pages (leaderboard etc.) call the API with relative URLs; point them at the API origin.
 // Also inject the native shell script into every HTML page.
 let patched = 0;
 const walk = (dir) => {

@@ -19,3 +19,10 @@ ios/DerivedData/
 *.apk
 *.aab
 .DS_Store
+
+# Restored from scripts/native-binaries.b64.json by `npm install` (binary files are kept as base64 text)
+android/app/src/main/res/drawable*/splash.png
+android/app/src/main/res/mipmap-*/ic_launcher*.png
+android/gradle/wrapper/gradle-wrapper.jar
+ios/App/App/Assets.xcassets/AppIcon.appiconset/*.png
+ios/App/App/Assets.xcassets/Splash.imageset/*.png

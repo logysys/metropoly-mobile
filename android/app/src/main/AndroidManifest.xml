@@ -23,12 +23,14 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
 
-            <!-- App Links: https://wriest.com/... opens the app once /.well-known/assetlinks.json is live. -->
+            <!-- App Links: https://monopolyrush.com/... (and the old wriest.com) open the app once /.well-known/assetlinks.json is live there. -->
             <intent-filter android:autoVerify="true">
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="https" />
+                <data android:host="monopolyrush.com" />
+                <data android:host="www.monopolyrush.com" />
                 <data android:host="wriest.com" />
                 <data android:host="www.wriest.com" />
             </intent-filter>
